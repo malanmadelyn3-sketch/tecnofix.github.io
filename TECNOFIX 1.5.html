@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TECNOFIX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background-color: #0f0f0f;
+      color: #e0e0e0;
+      background-image: url('https://i.ibb.co/fdQLBXr3/fondo.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0a0a0a, #1f1f1f);
+      padding: 10px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #00ffff;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header img {
+      height: 50px;
+      width: auto;
+      margin-right: 20px;
+    }
+
+    header h1 {
+      font-size: 2em;
+      color: #00ffff;
+      margin: 0;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #00ffff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ffffff;
+    }
+
+    .hero {
+      background-image: url('https://i.ibb.co/fdQLBXr3/fondo.png');
+      background-size: cover;
+      background-position: center;
+      height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content h2 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      color: #00ffff;
+    }
+
+    .hero-content p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+      background-color: rgba(15, 15, 15, 0.85);
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+
+    h3 {
+      color: #00ffff;
+      margin-bottom: 20px;
+    }
+
+    .titulo-linea {
+      border-top: 2px dashed #00ffff;
+      border-bottom: 2px dashed #00ffff;
+      padding: 10px;
+      text-align: center;
+      font-size: 2em;
+      margin-bottom: 20px;
+    }
+
+    .imagen-contenedor {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .boton {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #00ffff;
+      color: #0f0f0f;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background-color 0.3s, transform 0.2s;
+      margin: 5px;
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    .boton:hover {
+      background-color: #ffffff;
+      color: #0f0f0f;
+      transform: scale(1.05);
+    }
+
+    /* 🔹 Estilo específico para el botón Atrás */
+    .boton-atras::before {
+      content: "⟵ "; /* flecha hacia la izquierda */
+      font-size: 1.2em;
+    }
+
+    /* 🔹 Imagen de servicios más grande y movida 2cm a la izquierda */
+    .img-servicios {
+      display: block;
+      margin: 0 auto;
+      width: 12cm;
+      height: auto;
+      position: relative;
+      left: -2cm;
+    }
+
+    /* 🔹 Contacto dinámico */
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .contact-card {
+      background-color: rgba(255,255,255,0.05);
+      border: 2px solid #00ffff;
+      border-radius: 10px;
+      padding: 20px;
+      width: 280px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 20px rgba(0,255,255,0.4);
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      filter: grayscale(100%); /* Blanco y negro */
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background-color: #1f1f1f;
+      text-align: center;
+      padding: 20px;
+      color: #888;
+      border-top: 2px solid #00ffff;
+    }
+  </style>
+</head>
+<style>
+  /* Animación tecnológica en el inicio */
+  .hero {
+    background-image: url('https://i.ibb.co/fdQLBXr3/fondo.png');
+    background-size: cover;
+    background-position: center;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Líneas animadas estilo circuito */
+  .hero::before, .hero::after {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(0, 255, 255, 0.2) 0px,
+      rgba(0, 255, 255, 0.2) 2px,
+      transparent 2px,
+      transparent 40px
+    );
+    animation: moveCircuit 10s linear infinite;
+    z-index: 0;
+  }
+
+  .hero::after {
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 255, 255, 0.15) 0px,
+      rgba(0, 255, 255, 0.15) 2px,
+      transparent 2px,
+      transparent 40px
+    );
+    animation: moveCircuitVertical 12s linear infinite;
+  }
+
+  @keyframes moveCircuit {
+    from { transform: translateX(0); }
+    to { transform: translateX(-40px); }
+  }
+
+  @keyframes moveCircuitVertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(-40px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+</style>
+
+<body>
+
+<header style="display:flex; align-items:center; justify-content:space-between; padding:10px 40px; border-bottom:2px solid #00ffff; background:linear-gradient(90deg,#0a0a0a,#1f1f1f);">
+  
+  <!-- Logo alineado a la izquierda -->
+  <div style="flex:0;">
+    <img src="https://i.imgur.com/1Ip2pDV.png" alt="Logo TECNOFIX" 
+         style="height:3cm; width:auto;">
+  </div>
+
+  <!-- Título centrado -->
+  <div style="flex:1; text-align:center;">
+    <h1 style="font-size:2.2em; color:#00ffff; margin:0;">TECNOFIX</h1>
+  </div>
+
+  <!-- Navegación a la derecha -->
+<nav style="flex:0;">
+  <ul style="list-style:none; display:flex; gap:20px; margin:0; padding:0;">
+    <li><a href="#inicio" style="color:#00ffff; text-decoration:none; font-weight:bold;">Inicio</a></li>
+    <li><a href="#nosotros" style="color:#00ffff; text-decoration:none; font-weight:bold;">Nosotros</a></li>
+    <li><a href="#productos" style="color:#00ffff; text-decoration:none; font-weight:bold;">Productos</a></li>
+    <li><a href="#servicios" style="color:#00ffff; text-decoration:none; font-weight:bold;">Servicios</a></li>
+    <!-- 🔹 Nuevo apartado Promociones -->
+    <li><a href="#promociones" style="color:#00ffff; text-decoration:none; font-weight:bold;">Promociones</a></li>
+    <li><a href="#contacto" style="color:#00ffff; text-decoration:none; font-weight:bold;">Contacto</a></li>
+  </ul>
+</nav>
+
+  </nav>
+</header>
+
+
+
+  <div class="hero" id="inicio">
+    <div class="hero-content">
+      <h2>Tecnología que soluciona, confianza que perdura</h2>
+      <p>Especialistas en venta, reparación y mantenimiento de equipos de cómputo para hogares, estudiantes y empresas.</p>
+    </div>
+  </div>
+<!-- Sección Sobre Nosotros -->
+<section id="nosotros">
+  <h3 class="titulo-linea">SOBRE NOSOTROS</h3>
+  <div style="display:flex; flex-wrap:wrap; justify-content:center; align-items:flex-start; gap:40px;">
+
+    <!-- Parte izquierda: texto -->
+    <div style="flex:1; min-width:300px; text-align:center; color:#e0e0e0;">
+      <h4 style="font-size:2.2em; color:#00ffff;">¿Quiénes somos?</h4>
+      <p style="font-size:1.4em; color:#ffffff;">
+        Somos <span style="color:#00ffff;">TECNOFIX</span>, nos especializamos en la venta, mantenimiento y reparaciones de equipos de cómputo,
+        ofreciendo soluciones tecnológicas y confiables para hogares, estudiantes y empresas.
+      </p>
+      <h4 style="font-size:2em; color:#00ffff;">Tenemos:</h4>
+      <ul style="list-style:none; padding:0; line-height:2; font-size:1.3em; color:#e0e0e0;">
+        <li>- Técnicos capacitados</li>
+        <li>- Atención personalizada</li>
+        <li>- Diagnósticos</li>
+        <li>- Productos de calidad</li>
+        <li>- Compromiso y responsabilidad</li>
+      </ul>
+    </div>
+
+<!-- Parte derecha: imágenes en columna -->
+<div style="flex:1; min-width:300px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:20px; margin-top:40px;">
+  <img src="https://i.ibb.co/0Vy4k16S/herramientas.png" alt="herramientas" style="width:5cm; margin-left:4cm;">
+  <img src="https://i.ibb.co/3mfMkWgK/pc.png" alt="pc" style="width:5cm; margin-left:-6cm;">
+  <img src="https://i.ibb.co/fYtKTNk7/tuerca.png" alt="tuerca" style="width:5cm; margin-left:4cm;">
+</div>
+
+
+  </div>
+</section>
+
+  <!-- Sección Productos -->
+  <section id="productos">
+    <h3 class="titulo-linea">PRODUCTOS</h3>
+    <div class="imagen-contenedor">
+      <img src="https://i.ibb.co/S7yDF0WP/collage-de-componentes-electr-nicos-hardware-para-equipos-pc-cpu-tarjeta-gr-ficos-microprocesador-fu.png" alt="Collage de componentes electrónicos hardware">
+    </div>
+    <div style="text-align:center;">
+      <a href="https://productos-tecnofix.my.canva.site/" class="boton">Ver todos los productos</a>
+    </div>
+  </section>
+
+ <!-- Sección Servicios -->
+  <section id="servicios">
+    <h3 class="titulo-linea">SERVICIOS</h3>
+    <div class="imagen-contenedor">
+      <img class="img-servicios" src="https://i.ibb.co/Wv91bzj8/Servicio-Tecnico-para-PC-Redytec-removebg-preview.png" alt="Servicio Técnico para PC">
+    </div>
+    <div style="text-align:center;">
+      <a href="https://productos-tecnofix.my.canva.site/precios-servicios" class="boton">Ver servicios</a>
+    </div>
+  </section>
+
+<!-- Sección Promociones -->
+<section id="promociones">
+  <h3 class="titulo-linea">PROMOCIONES</h3>
+  <div class="imagen-contenedor">
+    <img src="https://i.ibb.co/JR6fW65W/descuentos-removebg-preview.png" alt="Promociones TECNOFIX">
+  </div>
+  <div style="text-align:center;">
+    <a href="https://promociontecnofix.my.canva.site" class="boton">Ver promociones</a>
+  </div>
+</section>
+
+
+
+  <!-- Sección Contacto -->
+  <section id="contacto">
+    <h3 class="titulo-linea">CONTACTO</h3>
+    <div class="contact-container">
+
+<!-- Correo electrónico con enlace directo -->
+<div class="contact-card">
+  <a href="mailto:tecnofix@gmail.com" style="text-decoration:none; color:#e0e0e0;">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Icono correo" class="icon">
+    <p>tecnofix@gmail.com</p>
+  </a>
+</div>
+
+
+<!-- Teléfono con enlace directo a WhatsApp -->
+<div class="contact-card">
+  <a href="https://wa.me/593992183389" target="_blank" style="text-decoration:none; color:#e0e0e0;">
+    <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" 
+         alt="Icono teléfono" class="icon">
+    <p>0992183389</p>
+  </a>
+</div>
+
+
+      <!-- Ubicación -->
+      <div class="contact-card">
+        <a href="https://maps.app.goo.gl/4Pcg4j6ACd4Lor8a8" target="_blank" style="text-decoration:none; color:#e0e0e0;">
+          <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Icono ubicación" class="icon">
+          <p>Ubicación</p>
+        </a>
+      </div>
+<!-- Pie de página fijo -->
+<footer style="position:fixed; bottom:0; left:0; width:100%; background:linear-gradient(90deg,#0a0a0a,#1f1f1f); border-top:2px solid #00ffff; display:flex; justify-content:center; align-items:center; gap:40px; padding:15px; z-index:1000;">
+
+  <!-- Correo -->
+  <div style="display:flex; align-items:center; gap:10px; color:#e0e0e0;">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Icono correo" style="width:30px; height:30px; filter:grayscale(100%);">
+    <span style="font-size:1.1em;">TECNOFIX</span>
+  </div>
+
+  <!-- Celular -->
+  <div style="display:flex; align-items:center; gap:10px; color:#e0e0e0;">
+    <img src="https://cdn-icons-png.flaticon.com/512/724/724664.png" alt="Icono teléfono" style="width:30px; height:30px; filter:grayscale(100%);">
+    <span style="font-size:1.1em;">099218338</span>
+  </div>
+
+  <!-- Ubicación -->
+  <div style="display:flex; align-items:center; gap:10px; color:#e0e0e0;">
+    <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Icono ubicación" style="width:30px; height:30px; filter:grayscale(100%);">
+    <span style="font-size:1.1em;">Arosemena Tola</span>
+  </div>
+
+</footer>
+
